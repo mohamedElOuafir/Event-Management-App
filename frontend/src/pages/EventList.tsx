@@ -50,6 +50,7 @@ export default function EventList(){
         
     }
 
+    
 
 
     useEffect(() => {  
@@ -98,6 +99,7 @@ export default function EventList(){
             </div>
 
             <main className="page-content">
+                
                 {loading ? (
                 <div className="loading-container">
                     <div className="loading-wave">

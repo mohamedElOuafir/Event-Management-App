@@ -15,10 +15,10 @@ export default function EventCard(props:any){
     const {profile} = useProfile();
     const {login} = useLogin();
     const {updateActiveLink} = useActiveLink();
-    
     const navigate = useNavigate();
 
 
+    //handling the action of registration to an event :
     const handleRegister = async (id:string) => {
         
         if(profile?.id){
@@ -30,7 +30,7 @@ export default function EventCard(props:any){
 
     
 
-
+    //checking the registrations of the available events :
     useEffect(() => {
         
         if (profile){
@@ -48,7 +48,7 @@ export default function EventCard(props:any){
         <div className={`event-container ${props.isRemoving ? "removing" : ""}`}>
             <div className="event-card">
                 <div className="image-container">
-                    <img src={props.img} alt="Event" className="event-image" />
+                    <img src={props.img} alt="Event" className="event-image" loading='lazy'/>
                     <div className="event-badge">Popular</div>
                 </div>
                 <div className="event-content">

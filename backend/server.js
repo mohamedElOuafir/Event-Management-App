@@ -11,15 +11,24 @@ const {CloudinaryStorage} = require('multer-storage-cloudinary');
 
 
 const app = express();
-app.use(express.json());
-app.use(cors({methods : ["GET", "POST", "DELETE", "PUT"]}));
 
+//parsing all the body requests
+app.use(express.json());
+
+//allowing the requests from the frontend
+app.use(cors({
+    methods : ["GET", "POST", "DELETE", "PUT"],
+    origin : "https://event-manager-app-henna.vercel.app"
+}));
+
+//initializing the cloudinary app
 cloudinary.config({
     cloud_name : process.env.CLOUD_NAME,
     api_key : process.env.API_KEY,
     api_secret : process.env.API_SECRET,
 })
 
+//creating the storage 
 const storage = new CloudinaryStorage({
     cloudinary,
     params : {
@@ -32,7 +41,7 @@ const storage = new CloudinaryStorage({
 
 const upload = multer({storage});
 
-
+//router for uploading the images to cloudinary
 app.post('/api/upload/images', upload.single("image"), async (req, res) => {
 
     const imageUrl = req.file.path;
@@ -45,7 +54,7 @@ app.post('/api/upload/images', upload.single("image"), async (req, res) => {
 });
 
 
-
+//router for deleting the images from cloudinary by image id
 app.delete('/api/delete', async (req, res) => {
     
     const { public_id } = req.body;
@@ -60,7 +69,7 @@ app.delete('/api/delete', async (req, res) => {
 
 
   
-
+//router for the events reminder by Gmail
 app.get('/api/test/reminder', async (req, res) => {
     try{
         await sendEventReminder();

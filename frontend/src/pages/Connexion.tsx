@@ -9,24 +9,35 @@ import { useActiveLink } from "../context/ActiveLinkContext";
 
 export default function Connexion(){
 
+    //calling the global states
     const {switchLogin} = useLogin();
     const {updateActiveLink} = useActiveLink();
     const {updateName} = useProfile();
 
     const navigate = useNavigate();
 
+    //States for 
+    /*
+        * handling the login and creating a new account.
+        * recovering the values of the inputs.
+        * handling the error authentification.
+    */
     const [islogin, setIsLogin] = useState(true);
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [username, setUsername] = useState("");
     const [errorAuthentification, setErrorAuthentification] = useState("");
 
+
+    //function for switching between the login and sign up states
     const switchToggle = () => {
         setEmail("");
         setPassword("");
         setIsLogin(!islogin);
     }
 
+
+    //function for submiting the fields for authentification
     const handleSubmit = async (e : FormEvent) => {
         e.preventDefault();
 
@@ -52,9 +63,10 @@ export default function Connexion(){
         
     }
 
+
     useEffect(() => {
         setErrorAuthentification("");
-    },[islogin])
+    },[islogin, email, password]);
 
 
     return (

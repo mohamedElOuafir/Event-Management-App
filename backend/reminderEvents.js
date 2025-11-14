@@ -2,6 +2,8 @@ const admin = require('firebase-admin');
 const nodemailer = require("nodemailer");
 require('dotenv').config();
 
+
+
 admin.initializeApp({
   credential : admin.credential.cert({
     type: process.env.TYPE,
@@ -20,6 +22,8 @@ admin.initializeApp({
 
 const db = admin.firestore();
 
+
+//creating the gmail transporter with a password app
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
@@ -29,36 +33,48 @@ const transporter = nodemailer.createTransport({
 });
 
 
+//function to send the emails to users as a reminder about the events
 const sendEventReminder = async () => {
      
       const tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 1);
 
+      //the date of tomorrow in ISOString format
       const ddmmyyyy = tomorrow.toISOString().split("T")[0];
 
+      //getting all the events
       const eventsDocs = await db.collection("event").get();
       const tomorrowEvents = [];
 
+      
+      //filtering the events that match the date of tomorrow and stock their Ids
       eventsDocs.forEach((e) => {
         if (e.data().date.toDate().toISOString().split('T')[0] === ddmmyyyy) {
           tomorrowEvents.push(e.id);
         }
       });
 
+
+      //getting all the registrations
       const registrations = await db.collection("registration").get();
 
       for (const r of registrations.docs) {
+        
+        //filtering the events registrations that match events of tomorrow
         if (tomorrowEvents.includes(r.data().eventId)) {
+
           const user = await db.collection("user").doc(r.data().userId).get();
           const event = await db.collection("event").doc(r.data().eventId).get();
 
+          //construction of the mail information 
           const mailsInfo = {
             email: user.data().email,
             eventTitle: event.data().title,
             eventDescription: event.data().description,
             eventDate: event.data().date,
           };
-
+          
+          //formatting the mail for the transporter 
           const options = {
             from: process.env.GMAILEMAIL,
             to: mailsInfo.email,
@@ -66,6 +82,7 @@ const sendEventReminder = async () => {
             text: `Don't forget! "${mailsInfo.eventTitle}" is scheduled for ${mailsInfo.eventDate.toDate().toISOString().split('T')[0]} à ${mailsInfo.eventDate.toDate().toTimeString().split(':').slice(0, 2).join(":")}.\n\n Description : \n${mailsInfo.eventDescription}`,
           };
 
+          //sending the mail
           try {
             await transporter.sendMail(options);
             console.log("emails sent to :"+ options.to);

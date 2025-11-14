@@ -10,7 +10,7 @@ import Footer from "../components/Footer";
 
 export default function EventForm() {
 
-
+    //Recovering the event Id by a dynamic router to recover all its informations
     const {eventId} = useParams<{eventId : string}>();
     const [data, setData] = useState<Event | null>(null);
 
@@ -18,6 +18,7 @@ export default function EventForm() {
 
     const {updateActiveLink} = useActiveLink();
 
+    //Recovering all the informations of the event to modify
     const [image, setImage] = useState<File | null>(null);
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
@@ -26,6 +27,7 @@ export default function EventForm() {
     const [location, setLocation] = useState("");
 
 
+    //Function for handling the modification of the image
     const handleFileChange = async () => {
         
         if (image) {
@@ -46,12 +48,18 @@ export default function EventForm() {
     };
 
 
-
+    //Function for submiting all the event changes
     const handleSubmit = async (e: FormEvent) => {
 
         e.preventDefault();
         let imageUrl = data?.imageUrl;
         let imageId = data?.imageId;
+
+        //Verification of image changes
+        /*
+            * if yes : lets submit a request to delete the old image
+            * if not : lets keep the old image and make changes for the others fields
+        */
 
         if (data && image) {
             const imageData =  await handleFileChange();
@@ -73,7 +81,7 @@ export default function EventForm() {
             });
         }
 
-        
+        //submiting the changes to the database
         if (eventId){
             const date = Timestamp.fromDate(new Date(`${eventDate}T${time}:00`));
             await updateEvent({title, description, date, location, imageId, imageUrl}, eventId);
@@ -84,6 +92,7 @@ export default function EventForm() {
     }
 
 
+    //Recovering the event to modify by its Id
     const fetchEventById = async () => {
 
         if (eventId) {
@@ -100,10 +109,13 @@ export default function EventForm() {
         
     }
 
+
+
     useEffect(() => {
         fetchEventById();
-    },[])
+    },[]);
     
+
     return (
         <>
             <NavBar />   

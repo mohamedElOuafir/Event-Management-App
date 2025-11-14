@@ -13,8 +13,9 @@ import '../styles/MyRegistrations.css'
 import { useActiveLink } from "../context/ActiveLinkContext";
 import Footer from "../components/Footer";
 
-export default function MyReagistrations(){
-
+export default function MyRegistrations(){
+    
+    //State for recovering all the Registrations
     const [data, setData] = useState<string[] | null>(null);
     const [eventsData, setEventsData] = useState<Event[]>([]);
     const [noRegistrations, setNoRegistrations] = useState(false);
