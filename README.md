@@ -2,6 +2,14 @@
 
 A web application for managing event information, registrations, and event reminders. The repository pairs a React frontend with a Node.js and Express service that integrates with Firebase and Cloudinary.
 
+## Interface preview
+
+<p align="center">
+  <img src="frontend/public/calendrier.png" alt="Event calendar interface" width="32%">
+  <img src="frontend/public/evenement.png" alt="Event management interface" width="32%">
+  <img src="frontend/public/un-evenement.png" alt="Event details interface" width="32%">
+</p>
+
 ## Features
 
 - Web interface organized into pages, components, services, and shared context.
@@ -26,6 +34,7 @@ A web application for managing event information, registrations, and event remin
 │   ├── reminderEvents.js
 │   └── package.json
 ├── frontend/
+│   ├── public/              # Interface preview images
 │   ├── src/
 │   │   ├── components/
 │   │   ├── context/
